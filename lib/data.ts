@@ -2,7 +2,7 @@ export type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 export type Row = { on: boolean; k: string; v: string; d: string; auto?: boolean };
 
 export const params: Row[] = [
-  { on: true, k: 'expand', v: 'customer', d: 'Embed related resources' },
+  { on: false, k: 'expand', v: 'customer', d: 'Embed related resources' },
   { on: false, k: 'dryRun', v: 'true', d: 'Validate without saving' },
 ];
 export const headers: Row[] = [
