@@ -1,0 +1,10 @@
+services:
+  requestlab:
+    image: ${REQUESTLAB_IMAGE:-requestlab}
+    build:
+      context: .
+      platforms:
+        - linux/amd64
+        - linux/arm64
+    container_name: requestlab
+    restart: unless-stopped

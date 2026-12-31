@@ -1,0 +1,67 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Design tokens. The values live in the CSS variables in legacy.css (light, dark and accent variants),
+   so these utilities (bg-pn, text-mut, border-ln, ...) follow the active theme automatically. */
+/* Design tokens. The values live in the CSS variables in the base layer below (light, dark and accent variants). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-pn: var(--pn);
+  --color-pn2: var(--pn2);
+  --color-ln: var(--ln);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-acc: var(--acc);
+  --color-acc-fg: var(--acc-i);
+  --color-acc-bg: var(--accbg);
+  --color-hov: var(--hov);
+  --color-ok: var(--ok);
+  --color-err: var(--err);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+  --color-sb: var(--sb);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+  --color-gt: var(--gt);
+  --color-syn-key: var(--k);
+  --color-syn-str: var(--s);
+  --color-syn-num: var(--n);
+  --color-syn-lit: var(--b);
+}
+
+/* State variants driven by attributes on <html> (set from Settings). */
+@custom-variant compact (:root[data-density=compact] &);
+@custom-variant wrap (:root[data-wrap=on] &);
+@custom-variant no-ln (:root[data-ln=off] &);
+@custom-variant plain (:root[data-syntax=off] &);
+
+/* Hover/focus tooltip read from the element's data-tip attribute. */
+@utility tip {
+  position: relative;
+  &:hover::after, &:focus-visible::after {
+    content: attr(data-tip); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; z-index: 20;
+    background: var(--ink); color: var(--bg); font-size: 11px; padding: 2px 7px; border-radius: 5px; white-space: nowrap;
+  }
+}
+
+@layer base {
+  /* Theme variables: light, dark (system or forced) and accent colors. */
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d131f;--pn:#131b2a;--pn2:#101827;--ln:#25304a;--ink:#e3e8f2;--mut:#94a1ba;--acc:#3ddbc6;--acc-i:#06201c;--accbg:#12332f;--hov:#1c2740;--ok:#4ade80;--err:#ff8a7a;--warn:#f5b84b;--info:#9aa8ff;--sb:#33415f;--k:#8fb0ff;--s:#5eead4;--n:#fbbf6a;--b:#c9a0ff;--gt:#3a4766;--GET:#3ddbc6;--POST:#a5a0ff;--PUT:#fbbf6a;--PATCH:#c9a0ff;--DELETE:#ff8a7a;color-scheme:dark}}
+  :root[data-theme="dark"]{--bg:#0d131f;--pn:#131b2a;--pn2:#101827;--ln:#25304a;--ink:#e3e8f2;--mut:#94a1ba;--acc:#3ddbc6;--acc-i:#06201c;--accbg:#12332f;--hov:#1c2740;--ok:#4ade80;--err:#ff8a7a;--warn:#f5b84b;--info:#9aa8ff;--sb:#33415f;--k:#8fb0ff;--s:#5eead4;--n:#fbbf6a;--b:#c9a0ff;--gt:#3a4766;--GET:#3ddbc6;--POST:#a5a0ff;--PUT:#fbbf6a;--PATCH:#c9a0ff;--DELETE:#ff8a7a;color-scheme:dark}
+  :root[data-accent=indigo]{--acc:#4a45c9;--accbg:#e6e5fb;--acc-i:#fff}
+  :root[data-accent=indigo][data-theme=dark]{--acc:#a5a0ff;--accbg:#25234f;--acc-i:#14123a}
+  @media(prefers-color-scheme:dark){:root[data-accent=indigo]:not([data-theme=light]){--acc:#a5a0ff;--accbg:#25234f;--acc-i:#14123a}}
+  :root[data-accent=rose]{--acc:#be185d;--accbg:#fce7f1;--acc-i:#fff}
+  :root[data-accent=rose][data-theme=dark]{--acc:#ff8fbf;--accbg:#4a1630;--acc-i:#3a0a1f}
+  @media(prefers-color-scheme:dark){:root[data-accent=rose]:not([data-theme=light]){--acc:#ff8fbf;--accbg:#4a1630;--acc-i:#3a0a1f}}
+  :root[data-accent=amber]{--acc:#a35c00;--accbg:#fdeccf;--acc-i:#fff}
+  :root[data-accent=amber][data-theme=dark]{--acc:#f5b84b;--accbg:#45330f;--acc-i:#2a1c00}
+  @media(prefers-color-scheme:dark){:root[data-accent=amber]:not([data-theme=light]){--acc:#f5b84b;--accbg:#45330f;--acc-i:#2a1c00}}
+  * { scrollbar-width: thin; scrollbar-color: var(--sb) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--sb); border-radius: 6px; border: 2px solid transparent; background-clip: content-box; }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
