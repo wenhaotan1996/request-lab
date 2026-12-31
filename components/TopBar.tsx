@@ -58,7 +58,8 @@ export default function TopBar({
         aria-label="Search or run a command"
         onClick={onPalette}
       >
-        <span className="max-[699px]:hidden">⌕ Search or run a command</span>
+        <span aria-hidden="true" className="max-[699px]:text-xl max-[699px]:leading-none">⌕</span>
+        <span className="max-[699px]:hidden">Search or run a command</span>
         <kbd className={`${kbd} ml-auto max-[699px]:hidden`}>⌘K</kbd>
       </button>
       <select
