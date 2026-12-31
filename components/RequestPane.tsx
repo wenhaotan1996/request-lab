@@ -156,8 +156,8 @@ export default function RequestPane({ draft, onChange, onSend, sending, report, 
         <select aria-label="HTTP method" value={draft.method} className={`${input} h-[34px]! w-[92px] font-mono text-xs font-semibold compact:h-[30px]! max-[699px]:w-24 ${METHOD_COLOR[draft.method]}`} onChange={(e) => onChange({ method: e.target.value as Method })}>
           {['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].map((m) => <option key={m}>{m}</option>)}
         </select>
-        <input className={`${input} h-[34px]! flex-1 compact:h-[30px]! max-[699px]:order-3 max-[699px]:min-h-10 max-[699px]:flex-[1_1_100%] font-mono text-xs`} value={draft.url} onChange={(e) => onChange(syncFromUrl(draft, e.target.value))} aria-label="Request URL" aria-invalid={!target && !missing.length && draft.url !== ''} spellCheck={false} autoComplete="off" placeholder="https://api.example.com/v1/items" />
-        <button type="submit" className={`${btnPrimary} h-[34px]! px-4! compact:h-[30px]! max-[699px]:flex-1`} disabled={sending} title="Send (⌘/Ctrl + Enter)">{sending ? 'Sending…' : 'Send'}</button>
+        <input className={`${input} h-[34px]! flex-1 compact:h-[30px]! max-[699px]:order-first max-[699px]:min-h-10 max-[699px]:flex-[1_1_100%] font-mono text-xs`} value={draft.url} onChange={(e) => onChange(syncFromUrl(draft, e.target.value))} aria-label="Request URL" aria-invalid={!target && !missing.length && draft.url !== ''} spellCheck={false} autoComplete="off" placeholder="https://api.example.com/v1/items" />
+        <button type="submit" className={`${btnPrimary} h-[34px]! px-4! compact:h-[30px]! max-[699px]:ml-auto`} disabled={sending} title="Send (⌘/Ctrl + Enter)">{sending ? 'Sending…' : 'Send'}</button>
       </form>
       <div className="min-h-5 truncate px-3 pb-1.5 font-mono text-[11.5px] text-mut" role="status">
         {missing.length > 0 && <span className="text-warn">⚠ Not defined: {missing.map((m) => `{{${m}}}`).join(', ')}{target ? ' · ' : ''}</span>}
