@@ -8,6 +8,8 @@ A browser-based API testing workbench built with Next.js, TypeScript and Tailwin
     npm run dev          # http://localhost:3000
     npm run check        # type-check, lint and tests
 
+The landing page is at `/` and the workbench is at `/app`. The landing page demo sends a real request to jsonplaceholder.typicode.com when a visitor presses Send.
+
 ## Docker
 
     docker build -t request-lab .

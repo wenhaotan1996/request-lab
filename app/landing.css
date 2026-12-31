@@ -1,0 +1,17 @@
+/* Landing page theme. It re-points the app's own tokens (--bg, --ink, --acc, ...) inside the page wrapper,
+   so the usual utilities (bg-pn, text-mut, border-ln, ...) work here unchanged and app themes don't affect it. */
+
+/* The app shell locks page scrolling; the landing page needs it back. */
+html:has([data-landing]), body:has([data-landing]) { height: auto; overflow: visible; color-scheme: light; }
+html:has([data-landing]) { --sb: #9db5b1; } /* scrollbar */
+
+/* A cutting mat in the app's teal, with yellow measuring tape. */
+[data-landing] {
+  color-scheme: light;
+  --bg: #e4edeb; --pn: #ffffff; --pn2: #f2f7f6; --ln: #c5d6d3; --ink: #0b2522; --mut: #49625f;
+  --acc: #0b7a70; --acc-i: #ffffff; --accbg: #d5ece9; --hov: #e6f1ef; --sb: #9db5b1;
+  --ok: #0a7540; --err: #b92d1b; --warn: #855600; --info: #4a45c9;
+  --k: #2b4fb8; --s: #0b6e64; --n: #9a4700; --b: #7b35b5; --gt: #8ba5a1;
+  --GET: #0b7a70; --POST: #4a45c9; --PUT: #935200; --PATCH: #7b35b5; --DELETE: #b92d1b;
+  --mat: #0a5c55; --mat-ln: #ffe58a1f; --mat-ink: #f3fbf9; --mat-mut: #b5d6d1; --tape: #ffd64a; --tape-ink: #2b2100;
+}

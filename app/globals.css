@@ -3,8 +3,6 @@
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities);
 
-/* Design tokens. The values live in the CSS variables in legacy.css (light, dark and accent variants),
-   so these utilities (bg-pn, text-mut, border-ln, ...) follow the active theme automatically. */
 /* Design tokens. The values live in the CSS variables in the base layer below (light, dark and accent variants). */
 @theme inline {
   --color-bg: var(--bg);
@@ -48,6 +46,8 @@
 
 @layer base {
   /* Theme variables: light, dark (system or forced) and accent colors. */
+  :root{--sans:Geist,ui-sans-serif,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  :root{--bg:#f3f6fb;--pn:#ffffff;--pn2:#f7f9fd;--ln:#d5ddea;--ink:#16203a;--mut:#55617b;--acc:#0b7a70;--acc-i:#ffffff;--accbg:#e1f4f1;--hov:#eef2f9;--ok:#0b7a3b;--err:#c02f1d;--warn:#8a5a00;--info:#4a45c9;--sb:#b1bcd0;--k:#2b4fb8;--s:#0b6e64;--n:#9a4700;--b:#7b35b5;--gt:#929eb5;--GET:#0b7a70;--POST:#4a45c9;--PUT:#935200;--PATCH:#7b35b5;--DELETE:#c02f1d;color-scheme:light}
   @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d131f;--pn:#131b2a;--pn2:#101827;--ln:#25304a;--ink:#e3e8f2;--mut:#94a1ba;--acc:#3ddbc6;--acc-i:#06201c;--accbg:#12332f;--hov:#1c2740;--ok:#4ade80;--err:#ff8a7a;--warn:#f5b84b;--info:#9aa8ff;--sb:#33415f;--k:#8fb0ff;--s:#5eead4;--n:#fbbf6a;--b:#c9a0ff;--gt:#3a4766;--GET:#3ddbc6;--POST:#a5a0ff;--PUT:#fbbf6a;--PATCH:#c9a0ff;--DELETE:#ff8a7a;color-scheme:dark}}
   :root[data-theme="dark"]{--bg:#0d131f;--pn:#131b2a;--pn2:#101827;--ln:#25304a;--ink:#e3e8f2;--mut:#94a1ba;--acc:#3ddbc6;--acc-i:#06201c;--accbg:#12332f;--hov:#1c2740;--ok:#4ade80;--err:#ff8a7a;--warn:#f5b84b;--info:#9aa8ff;--sb:#33415f;--k:#8fb0ff;--s:#5eead4;--n:#fbbf6a;--b:#c9a0ff;--gt:#3a4766;--GET:#3ddbc6;--POST:#a5a0ff;--PUT:#fbbf6a;--PATCH:#c9a0ff;--DELETE:#ff8a7a;color-scheme:dark}
   :root[data-accent=indigo]{--acc:#4a45c9;--accbg:#e6e5fb;--acc-i:#fff}
